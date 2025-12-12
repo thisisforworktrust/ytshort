@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Layout with Title</title>
+<style>
+  body {
+    margin: 0;
+    background: #0f1115;
+    color: #e6e8ee;
+    font-family: sans-serif;
+    display: flex;
+    height: 100vh;
+  }
+  /* Left side controls */
+  .controls {
+    width: 200px;
+    padding: 20px;
+    background: #171a21;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .controls button, .controls input {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+  }
+  /* Right side phone frame */
+  .phone-frame {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f1115;
+  }
+  .phone-content {
+    width: 360px;
+    height: 640px;
+    background: #171a21;
+    border: 2px solid #2a2f3a;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    overflow: hidden;
+  }
+  .title-bar {
+    background: #222;
+    color: #fff;
+    padding: 6px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    box-sizing: border-box;
+  }
+  .card {
+    background: #333;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.65rem;
+    overflow: hidden;
+  }
+  .card input {
+    background: #444;
+    color: #fff;
+    border: none;
+    padding: 2px 4px;
+    font-weight: bold;
+    font-size: 0.7rem;
+  }
+  .card iframe {
+    flex: 1;
+    border: none;
+    background: #0b0e14;
+  }
+  .card textarea {
+    background: #0b0e14;
+    color: #ccc;
+    border: none;
+    padding: 2px 4px;
+    resize: vertical;
+    height: 40px;
+    font-size: 0.65rem;
+  }
+  .card button {
+    font-size: 0.7rem;
+    margin: 2px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: #555;
+    color: #fff;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <!-- Left controls -->
+  <div class="controls">
+    <input type="file" id="audioUpload" accept="audio/mp3">
+    <button id="recordBtn">Record MP4</button>
+  </div>
+
+  <!-- Right phone frame -->
+  <div class="phone-frame">
+    <div class="phone-content" id="previewArea">
+      <div class="title-bar" contenteditable="true">Drift Donut Comparison</div>
+      <div class="grid">
+        <div class="card">
+          <input value="Preview 1">
+          <iframe></iframe>
+          <textarea placeholder="Write HTML here..."></textarea>
+          <button onclick="runCode(this)">Run</button>
+        </div>
+        <div class="card">
+          <input value="Preview 2">
+          <iframe></iframe>
+          <textarea placeholder="Write HTML here..."></textarea>
+          <button onclick="runCode(this)">Run</button>
+        </div>
+        <div class="card">
+          <input value="Preview 3">
+          <iframe></iframe>
+          <textarea placeholder="Write HTML here..."></textarea>
+          <button onclick="runCode(this)">Run</button>
+        </div>
+        <div class="card">
+          <input value="Preview 4">
+          <iframe></iframe>
+          <textarea placeholder="Write HTML here..."></textarea>
+          <button onclick="runCode(this)">Run</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+let recorder, chunks = [];
+let audioFile = null;
+
+function runCode(btn) {
+  const card = btn.closest('.card');
+  const code = card.querySelector('textarea').value;
+  const iframe = card.querySelector('iframe');
+  iframe.srcdoc = code;
+}
+
+const recordBtn = document.getElementById('recordBtn');
+const audioUpload = document.getElementById('audioUpload');
+const previewArea = document.getElementById('previewArea');
+
+audioUpload.onchange = e => {
+  audioFile = e.target.files[0];
+  if (audioFile) {
+    alert("Audio selected: " + audioFile.name);
+  }
+};
+
+recordBtn.onclick = async () => {
+  const stream = await navigator.mediaDevices.getDisplayMedia({
+    video: { width: previewArea.offsetWidth, height: previewArea.offsetHeight }
+  });
+
+  recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  chunks = [];
+  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder.onstop = async () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'preview.webm'; // convert + mux audio to mp4 with ffmpeg.js
+    a.click();
+  };
+  recorder.start();
+  setTimeout(() => recorder.stop(), 30000); // stop after 30s
+};
+</script>
+</body>
+</html>
