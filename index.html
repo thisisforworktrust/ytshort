@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Split Layout with Title</title>
 <style>
   body {
     margin: 0;
@@ -33,13 +32,29 @@
     cursor: pointer;
   }
 
-  /* Right side phone frame */
-  .phone-frame {
+  /* Right side container */
+  .right-side {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #0f1115;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  /* Main page title */
+  .page-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+  }
+
+  /* Phone frame */
+  .phone-frame {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #0f1115;
   }
 
   .phone-content {
@@ -127,34 +142,39 @@
     <button id="recordBtn">Record MP4</button>
   </div>
 
-  <!-- Right phone frame -->
-  <div class="phone-frame">
-    <div class="phone-content" id="previewArea">
-      <div class="title-bar" contenteditable="true">Drift Donut Comparison</div>
-      <div class="grid">
-        <div class="card">
-          <input value="Preview 1">
-          <iframe></iframe>
-          <textarea placeholder="Write HTML here..."></textarea>
-          <button onclick="runCode(this)">Run</button>
-        </div>
-        <div class="card">
-          <input value="Preview 2">
-          <iframe></iframe>
-          <textarea placeholder="Write HTML here..."></textarea>
-          <button onclick="runCode(this)">Run</button>
-        </div>
-        <div class="card">
-          <input value="Preview 3">
-          <iframe></iframe>
-          <textarea placeholder="Write HTML here..."></textarea>
-          <button onclick="runCode(this)">Run</button>
-        </div>
-        <div class="card">
-          <input value="Preview 4">
-          <iframe></iframe>
-          <textarea placeholder="Write HTML here..."></textarea>
-          <button onclick="runCode(this)">Run</button>
+  <!-- Right side -->
+  <div class="right-side">
+    <div class="page-title"></div>
+
+    <!-- Phone frame -->
+    <div class="phone-frame">
+      <div class="phone-content" id="previewArea">
+        <div class="title-bar" contenteditable="true">Drift Donut Comparison</div>
+        <div class="grid">
+          <div class="card">
+            <input value="Preview 1">
+            <iframe></iframe>
+            <textarea placeholder="Write HTML here..."></textarea>
+            <button onclick="runCode(this)">Run</button>
+          </div>
+          <div class="card">
+            <input value="Preview 2">
+            <iframe></iframe>
+            <textarea placeholder="Write HTML here..."></textarea>
+            <button onclick="runCode(this)">Run</button>
+          </div>
+          <div class="card">
+            <input value="Preview 3">
+            <iframe></iframe>
+            <textarea placeholder="Write HTML here..."></textarea>
+            <button onclick="runCode(this)">Run</button>
+          </div>
+          <div class="card">
+            <input value="Preview 4">
+            <iframe></iframe>
+            <textarea placeholder="Write HTML here..."></textarea>
+            <button onclick="runCode(this)">Run</button>
+          </div>
         </div>
       </div>
     </div>
